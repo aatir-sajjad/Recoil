@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://eut2eddomvkj"]
+
+[ext_resource type="Script" uid="uid://dvmcqn72vnwuh" path="res://scripts/recoil.gd" id="1_f0c6w"]
+[ext_resource type="PackedScene" uid="uid://caus6dlj6484m" path="res://scenes/player.tscn" id="1_g12k7"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_f0c6w"]
+load_path = "res://.godot/imported/Background.jpg-09dbc7c369bc4b1b1bdd9bf8798e92c3.ctex"
+
+[node name="Recoil" type="Node2D" unique_id=590136877]
+script = ExtResource("1_f0c6w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=382515379]
+texture = SubResource("CompressedTexture2D_f0c6w")
+
+[node name="Player" parent="." unique_id=104401959 instance=ExtResource("1_g12k7")]
+position = Vector2(421, 369)
