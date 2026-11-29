@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dgpv6t7bajg7p" path="res://assets/sprites/astraunaut-animations.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b4rjwmulb26ew" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bw7ephfyv4j6t" path="res://assets/sprites/gun.png" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://lyv06sfp478d" path="res://assets/sprites/marker.png" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("1_3vyb7")
@@ -131,35 +132,43 @@ height = 24.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(64, 0, 32, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(608, 0, 32, 32)
+region = Rect2(64, 16, 32, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(544, 0, 32, 32)
+region = Rect2(96, 0, 32, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(672, 0, 32, 32)
+region = Rect2(96, 15, 32, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(448, 0, 32, 32)
+region = Rect2(0, 0, 32, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i4ail"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(480, 0, 32, 32)
+region = Rect2(32, 0, 32, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a38lo"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(768, 0, 32, 32)
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l71n6"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(0, 19, 32, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ke2ow"]
+atlas = ExtResource("3_qhqgy")
+region = Rect2(32, 19, 32, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ni07"]
 atlas = ExtResource("3_qhqgy")
-region = Rect2(608, 0, 32, 32)
+region = Rect2(64, 19, 32, 12)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ke2ow"]
 animations = [{
@@ -196,19 +205,25 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i4ail")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a38lo")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"w1_shoot",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_a38lo")
+"texture": SubResource("AtlasTexture_l71n6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ke2ow")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4ni07")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"w2_shoot",
 "speed": 5.0
 }]
@@ -217,9 +232,8 @@ animations = [{
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=170822259]
-position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_vl8oi")
-animation = &"Down"
+animation = &"Horizontal"
 autoplay = "Idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2102171522]
@@ -233,8 +247,12 @@ shape = SubResource("CapsuleShape2D_iks0n")
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1030525766]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Marker2D" unique_id=106758969]
-position = Vector2(-1, -1)
+position = Vector2(9, -2)
 sprite_frames = SubResource("SpriteFrames_ke2ow")
-animation = &"change"
-frame = 1
+animation = &"w1_shoot"
+frame = 2
 frame_progress = 1.0
+
+[node name="Marker" type="Sprite2D" parent="." unique_id=51117653]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_dqkch")
