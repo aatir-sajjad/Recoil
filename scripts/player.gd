@@ -1,6 +1,7 @@
 
 extends CharacterBody2D
 
+const bullet = preload("res://scenes/bullet.tscn")
 var recoil_power: float = 40000.00
 var ak_ramp: float = 15000.00
 var is_shooting:bool = false
@@ -11,6 +12,10 @@ var speed: int = 200
 var gun_name: String = "W1"
 var face: String = "right"
 var adjust_dir: Vector2i = Vector2i.ZERO
+var w1_reload_time: float = 0.8
+var w2_reload_time: float = 1.4
+var reload_timer: float = 0.0
+var is_reloading: bool = false
 
 
 
@@ -21,10 +26,10 @@ func _physics_process(_delta: float) -> void:
 	var raw_dir = get_local_mouse_position().normalized()
 	adjust_dir = Vector2i(round(raw_dir.x) ,round(raw_dir.y))
 	direction = Input.get_vector("Left", "Right", "Up", "Down")
+	shoot(_delta)
 	update_marker()
 	aim_gun()
 	switch()
-	shoot()
 	velocity = direction * speed
 	recoil(_delta)
 	move_and_slide()
@@ -57,17 +62,28 @@ func switch() -> void:
 		gun_sprite.play(gun_name)
 		is_switching = false
 
-func shoot() -> void:
-	if Input.is_action_pressed("shoot"):
-		if gun_sprite.animation == "change":
-			await gun_sprite.animation_finished
-		elif gun_name == "W1":
-				gun_sprite.play("w1_shoot")
+func shoot(_delta: float) -> void:
+	if is_switching or is_reloading:
+		is_shooting = false
+		return
+
+	if Input.is_action_just_pressed("shoot"):
+		if gun_name == "W1":
+			gun_sprite.play("w1_shoot")
 		else:
-				gun_sprite.play("w2_shoot")
+			gun_sprite.play("w2_shoot")
 		is_shooting = true
+
+		var muzzle_pos: Vector2 = $Marker2D/Marker2D2.global_position
+		var new_bullet = bullet.instantiate()
+		new_bullet.global_position = muzzle_pos
+		new_bullet.target_position = (get_global_mouse_position() - $Marker2D/Marker2D2.global_position).normalized()
+		new_bullet.rotation = new_bullet.target_position.angle()
+		GlobalData.world.add_child(new_bullet)
 	else:
 		is_shooting = false
+
+
 
 func recoil(_delta):
 	if is_shooting == true and gun_name == ("W1"):
@@ -91,8 +107,7 @@ func aim_gun() -> void:
 	$AnimatedSprite2D.flip_h = left
 	$Marker2D/AnimatedSprite2D.flip_v = left
 
-
-
-	
 	$Marker2D.position = dir * 0
 	$Marker2D.rotation = dir.angle()
+	$Marker2D/AnimatedSprite2D.flip_v = left
+	$Marker2D/Marker2D2.position.y = -2.0 if left else 0.0
