@@ -10,14 +10,19 @@ var speed: int = 200
 @onready var gun_sprite: AnimatedSprite2D = $Marker2D/AnimatedSprite2D
 var gun_name: String = "W1"
 var face: String = "right"
+var adjust_dir: Vector2i = Vector2i.ZERO
+
 
 
 func _ready() -> void:
 	gun_sprite.play("W1")
 
 func _physics_process(_delta: float) -> void:
+	var raw_dir = get_local_mouse_position().normalized()
+	adjust_dir = Vector2i(round(raw_dir.x) ,round(raw_dir.y))
 	direction = Input.get_vector("Left", "Right", "Up", "Down")
 	update_marker()
+	aim_gun()
 	switch()
 	shoot()
 	velocity = direction * speed
@@ -28,14 +33,10 @@ func _physics_process(_delta: float) -> void:
 func animation() -> void:
 	if direction != Vector2.ZERO:
 		if direction.x > 0:
-			$AnimatedSprite2D.flip_h = false
-			$Marker2D.scale.x = 1
 			$Marker2D.z_index = 1
 			face = "right"
 			$AnimatedSprite2D.play("Horizontal")
 		elif direction.x < 0:
-			$AnimatedSprite2D.flip_h = true
-			$Marker2D.scale.x = -1
 			$Marker2D.z_index = 1
 			face = "left"
 			$AnimatedSprite2D.play("Horizontal")
@@ -45,6 +46,7 @@ func animation() -> void:
 			$AnimatedSprite2D.play("Up")
 	else:
 		$AnimatedSprite2D.play("Idle")
+	
 
 func switch() -> void:
 	if Input.is_action_just_pressed("switch_weapon") and is_switching == false:
@@ -68,17 +70,29 @@ func shoot() -> void:
 		is_shooting = false
 
 func recoil(_delta):
-	if is_shooting == true and gun_name == ("W1") and face == "right":
-		velocity += (Vector2(-1,0) * ak_ramp) * (_delta * 1)
-	if is_shooting == true and gun_name == ("W1") and face == "left":
-		velocity += (Vector2(+1,0) * ak_ramp) * (_delta * 1)
-	if is_shooting == true and gun_name == ("W2") and face == "right":
-		velocity += (Vector2(-1,0) * recoil_power) * _delta
-	if is_shooting == true and gun_name == ("W2") and face == "left":
-		velocity += (Vector2(+1,0) * recoil_power) * _delta
+	if is_shooting == true and gun_name == ("W1"):
+		velocity += ((-adjust_dir) * ak_ramp) * (_delta * 1)
+	if is_shooting == true and gun_name == ("W2"):
+		velocity += ((-adjust_dir) * recoil_power) * (_delta * 1)
 		return
 		
 
 func update_marker():
 	$Marker.position = get_local_mouse_position().normalized() * 40
 	
+func aim_gun() -> void:
+	var dir: Vector2 = get_local_mouse_position().normalized()
+	if dir.length() < 0.001:
+		return
+
+	$Marker2D.rotation = dir.angle()
+
+	var left: bool = dir.x < 0.0
+	$AnimatedSprite2D.flip_h = left
+	$Marker2D/AnimatedSprite2D.flip_v = left
+
+
+
+	
+	$Marker2D.position = dir * 0
+	$Marker2D.rotation = dir.angle()
