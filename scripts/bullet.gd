@@ -16,3 +16,9 @@ func _physics_process(_delta: float) -> void:
 func despawn() -> void:
 	await get_tree().create_timer(despawn_time).timeout
 	queue_free()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if "hit" in body:
+		body.hit()
+	queue_free()

@@ -1,7 +1,12 @@
 extends Node
 
-@onready var player = get_node_or_null("/root/Recoil/Player")
-@onready var world = $"/root/Recoil"
+var world: Node:
+	get:
+		return get_node_or_null("/root/Recoil")
+
+var player: Node:
+	get:
+		return get_node_or_null("/root/Recoil/Player")
 
 
 

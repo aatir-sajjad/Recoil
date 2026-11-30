@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b4rjwmulb26ew" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bw7ephfyv4j6t" path="res://assets/sprites/gun.png" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://lyv06sfp478d" path="res://assets/sprites/marker.png" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://ddmff1pdmfj1q" path="res://assets/Light/light.png" id="5_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("1_3vyb7")
@@ -264,3 +265,8 @@ position = Vector2(20, -2)
 position = Vector2(0, -4.7683716e-07)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("4_dqkch")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1961183274]
+scale = Vector2(0.5, 0.5)
+energy = 1.55
+texture = ExtResource("5_qlg0r")

@@ -4,15 +4,22 @@
 [ext_resource type="Texture2D" uid="uid://d1ixdl4ssfeyf" path="res://assets/sprites/Bullet.png" id="2_l5glv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_quprc"]
-radius = 0.9982398
-height = 1.9964796
+radius = 2.9947195
+height = 7.9859185
+
+[sub_resource type="GDScript" id="GDScript_y25gk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bruwp"]
+radius = 3.0
+height = 10.0
 
 [node name="Bullet" type="CharacterBody2D" unique_id=1872051733]
-collision_layer = 5
-collision_mask = 9
+collision_layer = 8
+collision_mask = 5
 script = ExtResource("1_y25gk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2066981494]
+position = Vector2(1, 0)
 rotation = 1.5114552
 shape = SubResource("CapsuleShape2D_quprc")
 
@@ -20,3 +27,15 @@ shape = SubResource("CapsuleShape2D_quprc")
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_l5glv")
 offset = Vector2(2, 0.99999976)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=141486385]
+position = Vector2(1, 0)
+collision_layer = 8
+collision_mask = 5
+script = SubResource("GDScript_y25gk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=427126840]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bruwp")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
