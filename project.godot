@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Recoil"
-run/main_scene="uid://b3jhgpw8ygesr"
+run/main_scene="uid://bik7g0jmjy2kh"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

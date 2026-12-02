@@ -124,6 +124,11 @@ func aim_gun() -> void:
 	$Marker2D/AnimatedSprite2D.flip_v = left
 	$Marker2D/Marker2D2.position.y = -2.0 if left else 0.0
 
+func _on_area_2d_2_body_entered(body: Node2D) -> void:
+	if body.name == "Player" and body.has_method("die"):
+		is_dead = true
+		print("die")
+		die()
 
 func die() -> void:
 	if is_dead:

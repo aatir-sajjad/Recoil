@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bes3snhcvnwbq"]
 
-[ext_resource type="Script" uid="uid://c7s0t4e420gn4" path="res://scripts/main_menu.gd" id="1_kw4wr"]
+[ext_resource type="Script" uid="uid://gunekodd2dok" path="res://scripts/die.gd" id="1_kw4wr"]
 [ext_resource type="Texture2D" uid="uid://d2xh33tehrqay" path="res://assets/Background/Recoil (DEBUG) 01_12_2026 1_42_42 am.png" id="2_e5bsa"]
 [ext_resource type="FontFile" uid="uid://d3cdeufqdh4og" path="res://assets/Fonts/BLKCHCRY.TTF" id="3_ya8ws"]
 
@@ -15,6 +15,20 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 shadow_size = 5
+
+[sub_resource type="GDScript" id="GDScript_kw4wr"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="die" type="Control" unique_id=1775861952]
 layout_mode = 3
@@ -57,6 +71,7 @@ theme_override_fonts/font = ExtResource("3_ya8ws")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_quprc")
 text = "Retry"
+script = SubResource("GDScript_kw4wr")
 
 [node name="exit" type="Button" parent="VBoxContainer" unique_id=1767340528]
 layout_mode = 2
@@ -65,7 +80,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_ya8ws")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_quprc")
-text = "Quit"
+text = "Main Menu"
 
 [node name="Label" type="Label" parent="." unique_id=357531430]
 layout_mode = 1
