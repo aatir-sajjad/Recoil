@@ -78,7 +78,6 @@ collision_mask = 5
 position = Vector2(638, 355)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=711950290]
-visible = false
 color = Color(0.15775332, 0.15775332, 0.15775332, 1)
 energy = 1.7
 blend_mode = 2
