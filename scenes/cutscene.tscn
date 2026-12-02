@@ -1,0 +1,705 @@
+[gd_scene format=3 uid="uid://b3jhgpw8ygesr"]
+
+[ext_resource type="Texture2D" uid="uid://divg67th15435" path="res://assets/Cutscene/opening_scene_spaceship.png" id="1_0sipp"]
+[ext_resource type="Script" uid="uid://cu676sxlm2mn" path="res://scripts/cutscene.gd" id="1_2bm7f"]
+[ext_resource type="Texture2D" uid="uid://bkhq854wp0qa1" path="res://assets/Cutscene/credit.png" id="2_2bm7f"]
+[ext_resource type="Texture2D" uid="uid://6m3eu53cxtlq" path="res://assets/Cutscene/dialogue.png" id="3_fs8wb"]
+[ext_resource type="FontFile" uid="uid://d3cdeufqdh4og" path="res://assets/Fonts/BLKCHCRY.TTF" id="5_fs8wb"]
+[ext_resource type="Texture2D" uid="uid://cwoyduvk37rp7" path="res://assets/Cutscene/commander1.png" id="6_3ptll"]
+[ext_resource type="Texture2D" uid="uid://d0a2gcj1h377f" path="res://assets/Cutscene/officer.png" id="7_d18fx"]
+
+[sub_resource type="Animation" id="Animation_0sipp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../credit:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../dialogues:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Camera2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Camera2D:zoom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Camera2D/top:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Camera2D/bottom:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Skip:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../officer/officer:text")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../officer:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../commander:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../commander/commander:text")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../ColorRect:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../ColorRect/Label:text")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["After One Week..."]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../ColorRect/Label:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bb0yx"]
+resource_name = "opening"
+length = 33.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../credit:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.2, 7.9333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../dialogues:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.64, 8.133333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"opening", 1.0, false],
+"method": &"play"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../Camera2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 2.8333333, 3.57, 4.9333334, 5.233333, 6, 6.7, 7.3333335, 7.866667, 8.150628, 9.595826),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-10, -213), Vector2(-10, 80), Vector2(-10, 90), Vector2(-10, 213), Vector2(-10, -213), Vector2(-10, -213), Vector2(-10, 115), Vector2(-10, 115), Vector2(-10, 225), Vector2(-10, -213), Vector2(-10, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Camera2D:zoom")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Camera2D/top:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(9.640177, 10.370177),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Camera2D/bottom:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(9.640177, 10.370177),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../../Skip:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 10.472981),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../officer/officer:text")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(10.933333, 11.633333, 14.133333, 20.8, 24, 27.266666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["There is something going on up there!
+", "Who's calling me...", "What happened!", "I've seen enough blood for ten lifetimes, and my hands haven't stopped shaking since.", "But—
+", "Shit. They really aren't giving me a choice.
+"]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../commander/commander:text")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(12.266666, 15.733334, 17.233334, 18.666666, 22.3, 25.866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Hey!Millitary is on high alert.We need you!", "UFO sightings are increasing and we have to do something asap!", "Someone has to go up there and get into there systems so we can get ready before there arival...", "There is no soldier more experienced than you.", "The state needs you. You don't have a choice, Officer.", "Over and out.
+(Call disconnects)"]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../officer:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 10.5, 12.233334, 14.066667, 15.733334, 20.833334, 22.266666, 24.033333, 25.7, 27.2, 27.71584),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true, false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../commander:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 12.233334, 13.966666, 15.733334, 20.866667, 22.233334, 24, 25.8, 27.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false]
+}
+tracks/13/type = "method"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("..")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(11.3, 11.877764, 12.7, 14.7, 16.733334, 18.1, 19.666666, 21.5, 23.166666, 24.866667, 26.7, 27.49584),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}, {
+"args": [],
+"method": &"pause"
+}]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../ColorRect/Label:text")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(27.7, 29.666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": ["One Week Later
+", "In Spaceship...
+
+"]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../ColorRect:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 27.803135),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../ColorRect/Label:modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(28.033333, 29.566668, 30.133333, 31.766666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ptll"]
+_data = {
+&"RESET": SubResource("Animation_0sipp"),
+&"opening": SubResource("Animation_bb0yx")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bm7f"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs8wb"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(1280, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb0yx"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(2560, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ptll"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(3840, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d18fx"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(5120, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75brc"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(6400, 0, 1280, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v50sc"]
+atlas = ExtResource("1_0sipp")
+region = Rect2(7680, 0, 1280, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_quprc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bm7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs8wb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb0yx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ptll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d18fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75brc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v50sc")
+}],
+"loop": 0,
+"name": &"opening",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qop0"]
+atlas = ExtResource("2_2bm7f")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vl8oi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qop0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu2gi"]
+atlas = ExtResource("3_fs8wb")
+region = Rect2(0, 0, 1280, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iks0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mu2gi")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bb0yx"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+
+[node name="cutscene" type="Node2D" unique_id=1980325057]
+script = ExtResource("1_2bm7f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=213770365]
+root_node = NodePath("opening")
+libraries/ = SubResource("AnimationLibrary_3ptll")
+autoplay = &"opening"
+
+[node name="officer" type="TextureRect" parent="AnimationPlayer" unique_id=641185875]
+z_index = 1
+offset_left = -652.0
+offset_top = -362.0
+offset_right = 628.0
+offset_bottom = 358.0
+texture = ExtResource("7_d18fx")
+
+[node name="Label" type="Label" parent="AnimationPlayer/officer" unique_id=344095869]
+layout_mode = 0
+offset_left = 604.0
+offset_top = 423.0
+offset_right = 742.0
+offset_bottom = 474.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Officer"
+
+[node name="officer" type="RichTextLabel" parent="AnimationPlayer/officer" unique_id=1333086671]
+layout_mode = 0
+offset_left = 606.0
+offset_top = 476.0
+offset_right = 1083.0
+offset_bottom = 567.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+
+[node name="commander" type="TextureRect" parent="AnimationPlayer" unique_id=2050403373]
+z_index = 1
+offset_left = -645.0
+offset_top = -364.0
+offset_right = 635.0
+offset_bottom = 356.0
+texture = ExtResource("6_3ptll")
+
+[node name="Label" type="Label" parent="AnimationPlayer/commander" unique_id=1598093321]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 424.0
+offset_right = 631.0
+offset_bottom = 468.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Commander"
+
+[node name="commander" type="RichTextLabel" parent="AnimationPlayer/commander" unique_id=1985385114]
+layout_mode = 0
+offset_left = 421.0
+offset_top = 479.0
+offset_right = 908.0
+offset_bottom = 562.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+
+[node name="opening" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=272986346]
+position = Vector2(-9, 4)
+sprite_frames = SubResource("SpriteFrames_quprc")
+animation = &"opening"
+frame = 6
+frame_progress = 1.0
+metadata/_edit_lock_ = true
+
+[node name="credit" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=546085428]
+position = Vector2(-14, -2)
+sprite_frames = SubResource("SpriteFrames_vl8oi")
+metadata/_edit_lock_ = true
+
+[node name="dialogues" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=1271553017]
+position = Vector2(-12, -1)
+sprite_frames = SubResource("SpriteFrames_iks0n")
+metadata/_edit_lock_ = true
+
+[node name="Button" type="Button" parent="AnimationPlayer" unique_id=259531543]
+process_mode = 3
+offset_left = -648.0
+offset_top = -365.0
+offset_right = 627.0
+offset_bottom = 231.0
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_focus_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_hover_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="AnimationPlayer" unique_id=1028866142]
+offset_left = -728.0
+offset_top = -388.0
+offset_right = 665.0
+offset_bottom = 395.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="AnimationPlayer/ColorRect" unique_id=2094751359]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -142.5
+offset_right = 220.0
+offset_bottom = 142.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_fs8wb")
+theme_override_font_sizes/font_size = 74
+text = "After One Week..."
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1919498394]
+
+[node name="top" type="ColorRect" parent="Camera2D" unique_id=369101109]
+z_index = 1
+offset_left = -649.0
+offset_top = -374.0
+offset_right = 669.0
+offset_bottom = -136.0
+color = Color(0, 0, 0, 1)
+
+[node name="bottom" type="ColorRect" parent="Camera2D" unique_id=1812784516]
+z_index = 1
+offset_left = -642.0
+offset_top = 143.0
+offset_right = 677.0
+offset_bottom = 367.0
+color = Color(0, 0, 0, 1)
+
+[node name="Skip" type="Button" parent="." unique_id=2130027633]
+z_index = 1
+offset_left = 411.0
+offset_top = 256.0
+offset_right = 591.0
+offset_bottom = 321.0
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_fs8wb")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_bb0yx")
+text = "Skip"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="AnimationPlayer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]

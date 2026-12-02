@@ -133,8 +133,8 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	$Marker2D.hide()
 	hide()
-	call_deferred("_go_to_menu")
+	call_deferred("_go_to_retry")
 
 
-func _go_to_menu() -> void:
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+func _go_to_retry() -> void:
+	get_tree().change_scene_to_file("res://scenes/die.tscn")
