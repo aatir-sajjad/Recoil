@@ -4,28 +4,28 @@ Recoil — A zero-G spaceship shooter where Newton’s Third Law is trying to ki
 Controls
 
 Mouse for aiming.
-WASD or Arrow keys for movement
+WASD or Arrow keys for movement,
 Q or mouse wheel to change the gun.
 
 How to Play
 
-Launch the game and click Play on the Main Menu.
+Launch the game and click Play on the Main Menu,
 Aim with your cursor and fire your weapon to propel yourself.
 
 
 Current State (v1.0 - Initial Playable Build)
 
 What is working right now:
-Main Menu with scene transition into gameplay
-Mouse-aimed shooting and projectile spawning
-Recoil-based player physics
-Player death and instant level restart logic
+Main Menu with scene transition into gameplay,
+Mouse-aimed shooting and projectile spawning,
+Recoil-based player physics,
+Player death and instant level restart logic,
 
 Current State (v1.1 - Story and obstacles)
-Added cutscene for proper story
-Added Spikes in walls
-Made recoil stronger
-Overall game tweaks
+Added cutscene for proper story,
+Added Spikes in walls,
+Made recoil stronger,
+Overall game tweaks,
 
 What is coming next:
 • More levels and obstacles
