@@ -18,7 +18,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vl8oi"]
-size = Vector2(64, 26)
+size = Vector2(52, 15.3125)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vl8oi"]
 radius = 161.61684
@@ -60,7 +60,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iks0n"]
-radius = 40.1995
+radius = 34.234486
 
 [sub_resource type="Animation" id="Animation_k1p8w"]
 length = 0.001
@@ -99,6 +99,9 @@ _data = {
 &"light": SubResource("Animation_f6asb")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_bruwp"]
+radius = 78.91768
+
 [node name="drone" type="CharacterBody2D" unique_id=1593210399]
 collision_layer = 4
 collision_mask = 11
@@ -109,17 +112,14 @@ position = Vector2(1, 0)
 sprite_frames = SubResource("SpriteFrames_quprc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=562829902]
-visible = false
-position = Vector2(2, -3)
+position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_vl8oi")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1100637912]
-visible = false
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=148857596]
-visible = false
 shape = SubResource("CircleShape2D_vl8oi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2034564785]
@@ -127,7 +127,6 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_vl8oi")
 
 [node name="CollisionArea" type="Area2D" parent="." unique_id=79192165]
-visible = false
 collision_layer = 4
 collision_mask = 2
 
@@ -147,6 +146,11 @@ texture_scale = 0.01
 [node name="explosion" type="AudioStreamPlayer2D" parent="." unique_id=1806247795]
 stream = ExtResource("5_k1p8w")
 volume_db = 11.254
+
+[node name="kill" type="Area2D" parent="." unique_id=1360690036]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill" unique_id=666307484]
+shape = SubResource("CircleShape2D_bruwp")
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

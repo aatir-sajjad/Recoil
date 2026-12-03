@@ -9,7 +9,7 @@ var is_shooting: bool = false
 var is_switching: bool = false
 var direction: Vector2 = Vector2.ZERO
 var speed: int = 200
-
+@onready var spikes := $"../Area2D2"
 @onready var gun_sprite: AnimatedSprite2D = $Marker2D/AnimatedSprite2D
 
 var gun_name: String = "W1"
@@ -35,6 +35,10 @@ func _physics_process(_delta: float) -> void:
 	var raw_dir: Vector2 = get_local_mouse_position().normalized()
 	adjust_dir = Vector2i(round(raw_dir.x), round(raw_dir.y))
 	direction = Input.get_vector("Left", "Right", "Up", "Down")
+
+	if spikes.overlaps_body(self):
+		die()
+		return
 
 	shoot(_delta)
 	update_marker()
@@ -131,21 +135,17 @@ func aim_gun() -> void:
 	$Marker2D/AnimatedSprite2D.flip_v = left
 	$Marker2D/Marker2D2.position.y = -2.0 if left else 0.0
 
-func _on_area_2d_2_body_entered(body: Node2D) -> void:
-	if body.name == "Player" and body.has_method("die"):
-		is_dead = true
-		print("die")
-		die()
+
 
 func die() -> void:
 	if is_dead:
 		return
-
 	is_dead = true
 	velocity = Vector2.ZERO
 	$Marker2D.hide()
 	hide()
 	call_deferred("_go_to_retry")
+
 
 
 func _go_to_retry() -> void:

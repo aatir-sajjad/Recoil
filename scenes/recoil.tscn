@@ -171,6 +171,7 @@ shape = SubResource("RectangleShape2D_quprc")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=1975867103]
 position = Vector2(1, 1)
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=460324303]
 position = Vector2(510, 298)
