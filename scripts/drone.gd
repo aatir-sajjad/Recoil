@@ -5,7 +5,7 @@ var speed := 100
 var player: CharacterBody2D
 var health := 10
 var exploding: bool = false
-
+@onready var explosion: AudioStreamPlayer2D = $explosion
 
 func _on_detection_area_body_entered(player_body: Node2D) -> void:
 	if exploding:
@@ -34,6 +34,7 @@ func explode() -> void:
 	if exploding:
 		return
 	exploding = true
+	explosion.play()
 	player = null
 	speed = 0
 	velocity = Vector2.ZERO

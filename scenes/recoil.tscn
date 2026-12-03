@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c0ylpypqvr6qn" path="res://assets/Background/tiles_furniture-sheet.png" id="3_vnvtc"]
 [ext_resource type="PackedScene" uid="uid://o8jx1ucwy5lb" path="res://scenes/drone.tscn" id="4_ne308"]
 [ext_resource type="Script" uid="uid://dse6deepgrhwd" path="res://scripts/area_2d.gd" id="5_m2hvf"]
+[ext_resource type="AudioStream" uid="uid://b38ddsmt2ywga" path="res://Sounds/weapons/weapon_rifle_single.wav" id="7_3yps3"]
+[ext_resource type="AudioStream" uid="uid://bbhthk38hfhc5" path="res://Sounds/weapons/weapon_shotgun_01.wav" id="8_1ehnd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ne308"]
 texture = ExtResource("3_dyagj")
@@ -145,7 +147,6 @@ collision_mask = 5
 position = Vector2(638, 355)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=711950290]
-visible = false
 color = Color(0.15775332, 0.15775332, 0.15775332, 1)
 energy = 1.7
 blend_mode = 2
@@ -169,7 +170,7 @@ position = Vector2(959, 698)
 shape = SubResource("RectangleShape2D_quprc")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=1975867103]
-position = Vector2(-3, 2)
+position = Vector2(1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=460324303]
 position = Vector2(510, 298)
@@ -219,6 +220,12 @@ shape = SubResource("RectangleShape2D_or6vy")
 [node name="CollisionShape2D12" type="CollisionShape2D" parent="Area2D2" unique_id=742140387]
 position = Vector2(798, 658)
 shape = SubResource("RectangleShape2D_bxwbq")
+
+[node name="rifle" type="AudioStreamPlayer2D" parent="." unique_id=314570868]
+stream = ExtResource("7_3yps3")
+
+[node name="shotgun" type="AudioStreamPlayer2D" parent="." unique_id=77574046]
+stream = ExtResource("8_1ehnd")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Player" method="_on_area_2d_2_body_entered"]

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c7s0t4e420gn4" path="res://scripts/main_menu.gd" id="1_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://d2xh33tehrqay" path="res://assets/Background/Recoil (DEBUG) 01_12_2026 1_42_42 am.png" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://d3cdeufqdh4og" path="res://assets/Fonts/BLKCHCRY.TTF" id="2_bqqt6"]
+[ext_resource type="AudioStream" uid="uid://o4qveloa75x8" path="res://Sounds/ui/ui_click_04.wav" id="4_8ln24"]
+[ext_resource type="AudioStream" uid="uid://2kws0fajjfd7" path="res://Sounds/ui/ui_toggle_on.wav" id="5_rtw2f"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quprc"]
 texture = ExtResource("1_ekxnf")
@@ -101,6 +103,13 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_bqqt6")
 theme_override_font_sizes/font_size = 100
 text = "Zero-G"
+
+[node name="ui_click" type="AudioStreamPlayer2D" parent="." unique_id=637969339]
+stream = ExtResource("4_8ln24")
+volume_db = 13.582
+
+[node name="ui_toggle_on" type="AudioStreamPlayer2D" parent="." unique_id=998663730]
+stream = ExtResource("5_rtw2f")
 
 [connection signal="toggled" from="Panel/CheckButton" to="." method="_on_check_button_toggled"]
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]

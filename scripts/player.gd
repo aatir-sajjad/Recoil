@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 const bullet = preload("res://scenes/bullet.tscn")
-
+@onready var shotgun: AudioStreamPlayer2D = $"../shotgun"
+@onready var rifle: AudioStreamPlayer2D = $"../rifle"
 var recoil_power: float = 40000.0
 var ak_ramp: float = 15000.0
 var is_shooting: bool = false
@@ -83,8 +84,14 @@ func shoot(_delta: float) -> void:
 		return
 
 	if Input.is_action_just_pressed("shoot"):
-		gun_sprite.play("w1_shoot" if gun_name == "W1" else "w2_shoot")
-		is_shooting = true
+		if gun_name == "W1":
+			gun_sprite.play("w1_shoot")
+			rifle.play()
+			is_shooting = true
+		else:
+			gun_sprite.play("w2_shoot")
+			shotgun.play()
+			is_shooting = true
 
 		var muzzle_pos: Vector2 = $Marker2D/Marker2D2.global_position
 		var aim_dir: Vector2 = (get_global_mouse_position() - muzzle_pos).normalized()

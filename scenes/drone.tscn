@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dhk7o6rwlvwxf" path="res://scripts/drone.gd" id="1_knnud"]
 [ext_resource type="Texture2D" uid="uid://brcw2aw0due5l" path="res://assets/sprites/explosion.png" id="3_1r4ts"]
 [ext_resource type="Texture2D" uid="uid://ddmff1pdmfj1q" path="res://assets/Light/light.png" id="4_umx5g"]
+[ext_resource type="AudioStream" uid="uid://bsiafbn1wo3a5" path="res://Sounds/explosions/explosion_medium_02.wav" id="5_k1p8w"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_quprc"]
 animations = [{
@@ -142,6 +143,10 @@ position = Vector2(-2, -1)
 color = Color(1, 0, 0, 1)
 texture = ExtResource("4_umx5g")
 texture_scale = 0.01
+
+[node name="explosion" type="AudioStreamPlayer2D" parent="." unique_id=1806247795]
+stream = ExtResource("5_k1p8w")
+volume_db = 11.254
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

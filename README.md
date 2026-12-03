@@ -1,32 +1,26 @@
 # Recoil
-Recoil — A zero-G spaceship shooter where Newton’s Third Law is trying to kill you. Every bullet launches you backward into walls, hazards, and intruders. Upgrade your jetpack to decrease recoil.
+Recoil — A zero-G spaceship shooter where Newton’s Third Law is trying to kill you. Every bullet launches you backward into walls, hazards, and intruders. Upgrade your jetpack before you pinball yourself to death.
 
 Controls
 
-Mouse for aiming.
-WASD or Arrow keys for movement,
-Q or mouse wheel to change the gun.
+• Aim: Move Mouse
+• Shoot / Recoil Boost: Left Mouse Button (LMB)
+• Move / Adjust Mid-Air: A / D or Left / Right Arrow Keys (if applicable—remove if movement is 100% recoil-based)
+• Jump: Space / W (remove if movement is 100% recoil-based)
 
 How to Play
 
-Launch the game and click Play on the Main Menu,
-Aim with your cursor and fire your weapon to propel yourself.
+1. Launch the game and click Play on the Main Menu.
+2. Aim with your cursor and fire your weapon to propel yourself.
 
 
-Current State (v1.0 - Initial Playable Build)
+Current State (v0.1 - Initial Playable Build)
 
 What is working right now:
-Main Menu with scene transition into gameplay,
-Mouse-aimed shooting and projectile spawning,
-Recoil-based player physics,
-Player death and instant level restart logic,
-
-Current State (v1.1 - Story and obstacles)
-Added cutscene for proper story,
-Added Spikes in walls,
-Made recoil stronger,
-Overall game tweaks,
-
+• Main Menu with scene transition into gameplay
+• Mouse-aimed shooting and projectile spawning
+• Recoil-based player physics
+• Player death and instant level restart logic
 What is coming next:
 • More levels and obstacles
 • Sound effects, screen shake, and particle polish
