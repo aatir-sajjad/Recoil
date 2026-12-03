@@ -102,7 +102,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("2_bqqt6")
 theme_override_font_sizes/font_size = 100
-text = "Zero-G"
+text = "Recoil"
 
 [node name="ui_click" type="AudioStreamPlayer2D" parent="." unique_id=637969339]
 stream = ExtResource("4_8ln24")
