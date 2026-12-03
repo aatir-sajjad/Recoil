@@ -3,22 +3,18 @@ extends CharacterBody2D
 const bullet = preload("res://scenes/bullet.tscn")
 @onready var shotgun: AudioStreamPlayer2D = $"../shotgun"
 @onready var rifle: AudioStreamPlayer2D = $"../rifle"
-var recoil_power: float = 40000.0
-var ak_ramp: float = 15000.0
+var recoil_power: float = 100000.0
+var ak_ramp: float = 20000.0
 var is_shooting: bool = false
 var is_switching: bool = false
 var direction: Vector2 = Vector2.ZERO
-var speed: int = 200
+var speed: int = 90
 @onready var spikes := $"../Area2D2"
 @onready var gun_sprite: AnimatedSprite2D = $Marker2D/AnimatedSprite2D
 
 var gun_name: String = "W1"
 var face: String = "right"
 var adjust_dir: Vector2i = Vector2i.ZERO
-var w1_reload_time: float = 0.8
-var w2_reload_time: float = 1.4
-var reload_timer: float = 0.0
-var is_reloading: bool = false
 var is_dead: bool = false
 
 
@@ -83,7 +79,7 @@ func switch() -> void:
 
 
 func shoot(_delta: float) -> void:
-	if is_dead or is_switching or is_reloading:
+	if is_dead or is_switching:
 		is_shooting = false
 		return
 
@@ -112,7 +108,6 @@ func shoot(_delta: float) -> void:
 func recoil(_delta: float) -> void:
 	if not is_shooting:
 		return
-
 	if gun_name == "W1":
 		velocity += (-adjust_dir) * ak_ramp * _delta
 	elif gun_name == "W2":

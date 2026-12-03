@@ -34,18 +34,28 @@ func explode() -> void:
 	if exploding:
 		return
 	exploding = true
-	explosion.play()
 	player = null
 	speed = 0
 	velocity = Vector2.ZERO
 
 	if has_node("Drone"):
 		$Drone.hide()
+
+	if explosion:
+		explosion.play()
+
 	if has_node("AnimatedSprite2D"):
 		$AnimatedSprite2D.show()
 		$AnimatedSprite2D.play("default")
 		await $AnimatedSprite2D.animation_finished
-		_kill_player_in_blast()
+
+	if not is_instance_valid(self) or not has_node("CollisionArea"):
+		queue_free()
+		return
+
+	for body in $CollisionArea.get_overlapping_bodies():
+		if body.name == "Player" and body.has_method("die"):
+			body.die()
 
 	queue_free()
 
@@ -60,12 +70,3 @@ func hit() -> void:
 	health -= 1
 	if health <= 0:
 		explode()
-
-
-func _kill_player_in_blast() -> void:
-	if not exploding or not has_node("CollisionArea"):
-		return
-	for body in $CollisionArea.get_overlapping_bodies():
-		explode()
-		if body.name == "Player" and body.has_method("die"):
-			body.die()
