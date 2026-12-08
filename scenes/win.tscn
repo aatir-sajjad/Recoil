@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brsqs3l52css4"]
 
-[ext_resource type="Script" uid="uid://c7s0t4e420gn4" path="res://scripts/main_menu.gd" id="1_iiocm"]
+[ext_resource type="Script" uid="uid://dwcamrwthfuhh" path="res://scripts/win.gd" id="1_iiocm"]
 [ext_resource type="Texture2D" uid="uid://d2xh33tehrqay" path="res://assets/Background/Recoil (DEBUG) 01_12_2026 1_42_42 am.png" id="2_yxbqr"]
 [ext_resource type="FontFile" uid="uid://d3cdeufqdh4og" path="res://assets/Fonts/BLKCHCRY.TTF" id="3_tylv2"]
 
@@ -56,16 +56,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_tylv2")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_quprc")
-text = "Start Game"
-
-[node name="option" type="Button" parent="VBoxContainer" unique_id=1253337723]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_tylv2")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_quprc")
-text = "Options"
+text = "Retry"
 
 [node name="exit" type="Button" parent="VBoxContainer" unique_id=1767340528]
 layout_mode = 2
