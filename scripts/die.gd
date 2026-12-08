@@ -17,4 +17,5 @@ func _on_exit_pressed() -> void:
 	ui_click.play()
 	if ui_click.stream != null:
 		await ui_click.finished
-		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

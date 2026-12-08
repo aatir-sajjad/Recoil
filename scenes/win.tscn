@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwcamrwthfuhh" path="res://scripts/win.gd" id="1_iiocm"]
 [ext_resource type="Texture2D" uid="uid://d2xh33tehrqay" path="res://assets/Background/Recoil (DEBUG) 01_12_2026 1_42_42 am.png" id="2_yxbqr"]
 [ext_resource type="FontFile" uid="uid://d3cdeufqdh4og" path="res://assets/Fonts/BLKCHCRY.TTF" id="3_tylv2"]
+[ext_resource type="AudioStream" uid="uid://o4qveloa75x8" path="res://Sounds/ui/ui_click_04.wav" id="4_yxbqr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_quprc"]
 texture = ExtResource("2_yxbqr")
@@ -58,14 +59,14 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_quprc")
 text = "Retry"
 
-[node name="exit" type="Button" parent="VBoxContainer" unique_id=1767340528]
+[node name="MainMenu" type="Button" parent="VBoxContainer" unique_id=237806360]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_tylv2")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_quprc")
-text = "Quit"
+text = "Main Menu"
 
 [node name="Label" type="Label" parent="." unique_id=357531430]
 layout_mode = 1
@@ -84,5 +85,9 @@ theme_override_fonts/font = ExtResource("3_tylv2")
 theme_override_font_sizes/font_size = 100
 text = "You Won!"
 
+[node name="ui_click" type="AudioStreamPlayer2D" parent="." unique_id=825480417]
+stream = ExtResource("4_yxbqr")
+volume_db = 13.582
+
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="VBoxContainer/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
